@@ -4,5 +4,5 @@ description = "Peer-review service for the research community."
 
 [[items]]
 title = "Conference Reviewer"
-subtitle = "CVPR · CoRL · ICME"
-content = "Reviewed research submissions in computer vision, robot learning, and multimedia."
+subtitle = "CVPR · ICLR · CoRL · ICME"
+content = "Reviewed research submissions in computer vision, machine learning, robot learning, and multimedia."
