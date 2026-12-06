@@ -1,0 +1,21 @@
+title = "Current and Past Affiliations"
+
+[[items]]
+name = "Tsinghua University"
+logo = "/affiliations/tsinghua.svg"
+height = 58
+
+[[items]]
+name = "Shanghai Qi Zhi Institute"
+logo = "/affiliations/qizhi.svg"
+height = 34
+
+[[items]]
+name = "Li Auto"
+logo = "/affiliations/li-auto.png"
+height = 24
+
+[[items]]
+name = "Tongji University"
+logo = "/affiliations/tongji.svg"
+height = 58

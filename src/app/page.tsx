@@ -3,6 +3,7 @@ import { getConfig } from '@/lib/config';
 import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } from '@/lib/content';
 import { parseBibTeX } from '@/lib/bibtexParser';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
+import type { AffiliationsConfig } from '@/components/home/Affiliations';
 import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
@@ -74,6 +75,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
 
   const aboutConfig = getPageConfig<{ profile?: { research_interests?: string[] }; sections?: SectionConfig[] }>('about', locale);
   const researchInterests = aboutConfig?.profile?.research_interests;
+  const affiliations = getTomlContent<AffiliationsConfig>('affiliations.toml', locale) || undefined;
 
   let pagesToShow: PageData[] = [];
 
@@ -141,6 +143,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     enableOnePageMode,
     researchInterests,
     pagesToShow,
+    affiliations,
   };
 }
 

@@ -4,6 +4,7 @@ import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
+import Affiliations, { type AffiliationsConfig } from '@/components/home/Affiliations';
 import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
@@ -37,6 +38,7 @@ export interface HomePageLocaleData {
   enableOnePageMode?: boolean;
   researchInterests?: string[];
   pagesToShow: PageData[];
+  affiliations?: AffiliationsConfig;
 }
 
 interface HomePageClientProps {
@@ -121,6 +123,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
               )}
             </section>
           ))}
+          {data.affiliations && <Affiliations config={data.affiliations} />}
         </div>
       </div>
     </div>

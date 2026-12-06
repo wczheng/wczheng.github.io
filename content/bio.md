@@ -3,8 +3,3 @@ I am a PhD student at the [Institute for Interdisciplinary Information Sciences 
 I received my B.Eng. in Software Engineering from the School of Computer Science and Technology at Tongji University in June 2026. My research interests include autonomous driving, embodied intelligence, and multimodal large language models.
 
 I am particularly interested in **vision-action foundation models capable of emergent intelligence.**
-
-### Research Experience
-
-- **Shanghai Qi Zhi Institute** — Research Intern, March 2025–Present
-- **Li Auto** — Research Intern in Autonomous Driving, April 2025–February 2026
