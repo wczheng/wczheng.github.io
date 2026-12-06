@@ -14,6 +14,11 @@ export interface TextPageConfig extends BasePageConfig {
     source: string;
 }
 
+export interface CardLink {
+    label: string;
+    url: string;
+}
+
 export interface CardItem {
     title: string;
     subtitle?: string;
@@ -21,6 +26,7 @@ export interface CardItem {
     content?: string;
     tags?: string[];
     link?: string;
+    links?: CardLink[];
     image?: string;
 }
 

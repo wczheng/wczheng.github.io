@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
+import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
 import { CardPageConfig } from '@/types/page';
 
 const markdownComponents = {
@@ -56,10 +57,10 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                         transition={{ duration: 0.4, delay: 0.1 * index }}
                         className={`bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800`}
                     >
-                        <div className="flex justify-between items-start mb-2">
+                        <div className="flex justify-between items-start gap-3 mb-2">
                             <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary`}>{item.title}</h3>
                             {item.date && (
-                                <span className="text-sm text-neutral-500 font-medium bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded">
+                                <span className="text-sm text-neutral-500 font-medium bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded flex-shrink-0">
                                     {item.date}
                                 </span>
                             )}
@@ -80,6 +81,22 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                                     <span key={tag} className="text-xs text-neutral-500 bg-neutral-50 dark:bg-neutral-800/50 px-2 py-1 rounded border border-neutral-100 dark:border-neutral-800">
                                         {tag}
                                     </span>
+                                ))}
+                            </div>
+                        )}
+                        {item.links && item.links.length > 0 && (
+                            <div className="flex flex-wrap gap-2 mt-4">
+                                {item.links.map((link) => (
+                                    <a
+                                        key={link.url}
+                                        href={link.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 hover:bg-accent hover:text-white transition-colors"
+                                    >
+                                        <span>{link.label}</span>
+                                        <ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </a>
                                 ))}
                             </div>
                         )}

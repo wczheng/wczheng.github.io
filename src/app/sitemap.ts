@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteUrl}/` },
     { url: `${siteUrl}/publications/` },
+    { url: `${siteUrl}/projects/` },
     { url: `${siteUrl}/awards/` },
     { url: `${siteUrl}/services/` },
   ];

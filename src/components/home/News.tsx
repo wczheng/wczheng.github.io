@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import ReactMarkdown from 'react-markdown';
 import { useMessages } from '@/lib/i18n/useMessages';
 
 export interface NewsItem {
@@ -12,6 +13,20 @@ interface NewsProps {
     items: NewsItem[];
     title?: string;
 }
+
+const newsMarkdownComponents = {
+    p: ({ children }: React.ComponentProps<'p'>) => <p className="m-0">{children}</p>,
+    a: ({ ...props }: React.ComponentProps<'a'>) => (
+        <a
+            {...props}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent font-medium transition-all duration-200 rounded hover:bg-accent/10 hover:shadow-sm"
+        />
+    ),
+    strong: ({ children }: React.ComponentProps<'strong'>) => <strong className="font-semibold text-primary">{children}</strong>,
+    em: ({ children }: React.ComponentProps<'em'>) => <em className="italic">{children}</em>,
+};
 
 export default function News({ items, title }: NewsProps) {
     const messages = useMessages();
@@ -28,7 +43,11 @@ export default function News({ items, title }: NewsProps) {
                 {items.map((item, index) => (
                     <div key={index} className="flex items-start space-x-3">
                         <span className="text-xs text-neutral-500 mt-1 w-16 flex-shrink-0">{item.date}</span>
-                        <p className="text-sm text-neutral-700">{item.content}</p>
+                        <div className="text-sm text-neutral-700 leading-relaxed">
+                            <ReactMarkdown components={newsMarkdownComponents}>
+                                {item.content}
+                            </ReactMarkdown>
+                        </div>
                     </div>
                 ))}
             </div>

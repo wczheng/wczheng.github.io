@@ -1,0 +1,21 @@
+type = "card"
+title = "Projects"
+
+[[items]]
+title = "AgenticDrive"
+subtitle = "1st Place — nuReasoning Challenge 2026 (NeurIPS 2026 Workshop)"
+date = "Dec 2026"
+content = """
+Our winning entry for the [nuReasoning Challenge 2026](https://huggingface.co/spaces/nureasoning/nureasoning-challenge-2026) (NeurIPS 2026 Workshop).
+
+**Coming soon:** The paper and code have not been uploaded yet — stay tuned! We will first release the technical report, *Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution*, in the coming days, followed by the full **AgenticDrive** work and open-source codebase.
+"""
+tags = ["Autonomous Driving", "Ensemble Planning", "NeurIPS 2026 Workshop", "Coming Soon"]
+
+[[items.links]]
+label = "GitHub"
+url = "https://github.com/Tsinghua-MARS-Lab/AgenticDrive"
+
+[[items.links]]
+label = "Challenge"
+url = "https://huggingface.co/spaces/nureasoning/nureasoning-challenge-2026"
