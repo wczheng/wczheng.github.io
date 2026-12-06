@@ -2,12 +2,6 @@ type = "card"
 title = "Awards"
 
 [[items]]
-title = "Competitions"
-content = """
-- **1st Place**, [nuReasoning Challenge 2026](https://huggingface.co/spaces/nureasoning/nureasoning-challenge-2026) (NeurIPS 2026 Workshop) — December 2026
-"""
-
-[[items]]
 title = "Honors & Scholarships"
 content = """
 - **Shanghai Outstanding Graduate** — June 2026
