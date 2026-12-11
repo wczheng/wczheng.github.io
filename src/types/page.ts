@@ -28,6 +28,9 @@ export interface CardItem {
     link?: string;
     links?: CardLink[];
     image?: string;
+    image_alt?: string;
+    image_link?: string;
+    image_caption?: string;
 }
 
 export interface CardPageConfig extends BasePageConfig {

@@ -5,6 +5,10 @@ title = "Projects"
 title = "AgenticDrive"
 subtitle = "1st Place — nuReasoning Challenge 2026 (NeurIPS 2026 Workshop)"
 date = "Dec 2026"
+image = "/projects/nureasoning-2026-certificate.jpg"
+image_alt = "Certificate of Achievement — Champion (First Place), nuReasoning Challenge 2026 (NeurIPS 2026), presented to MARS Lab"
+image_link = "/CHAMPION.pdf"
+image_caption = "Champion Certificate · nuReasoning Challenge 2026 (NeurIPS 2026)"
 content = """
 Our winning entry for the [nuReasoning Challenge 2026](https://huggingface.co/spaces/nureasoning/nureasoning-challenge-2026) (NeurIPS 2026 Workshop).
 
@@ -19,3 +23,7 @@ url = "https://github.com/Tsinghua-MARS-Lab/AgenticDrive"
 [[items.links]]
 label = "Challenge"
 url = "https://huggingface.co/spaces/nureasoning/nureasoning-challenge-2026"
+
+[[items.links]]
+label = "Certificate"
+url = "/CHAMPION.pdf"
