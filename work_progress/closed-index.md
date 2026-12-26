@@ -1,1 +1,2 @@
+- [Project-page style](project-page-style.md) — New design, black on white with the profile fixed on the left; build, Pages deployment and live checks passed. Closed 2026-12-27.
 - [Favicon](favicon.md) — Replaced the photo with an SVG Z monogram; production build, Pages deployment, and live asset checks passed. Closed 2026-12-19.

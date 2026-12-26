@@ -1,6 +1,6 @@
 # Project-page style
 
-Status: accepted by the owner, built and checked locally, pushed to `main` on 2026-12-27. Live pages: not verified yet.
+Status: closed on 2026-12-27. Accepted by the owner and online.
 
 ## Decisions
 
@@ -23,9 +23,9 @@ Status: accepted by the owner, built and checked locally, pushed to `main` on 20
 
 - `npm run build` passes with lint and type check; first load 102 kB of scripts (old site 194 kB).
 - Chromium at 360, 390, 900, 1366 × 650, 1440 and 1920 px: no sideways scroll, no console errors, nothing loaded from other sites; the marker follows the reader through all five sections, clicks land on their headings, abstract, citation and its copy button work, all five pages answer.
+- Live: commit `a23ee89`, [GitHub Actions run 51981841327](https://github.com/wczheng/wczheng.github.io/actions/runs/51981841327) succeeded. All five pages have the texts and links of the local build, all 22 other files are the same byte for byte, and the browser checks above pass at 390 and 1440 px.
 - Not checked: Safari, a real phone.
 
-## Next steps
+## Left open
 
-1. Compare the live pages with the build.
-2. Delete what is no longer used, if the owner agrees.
+- The files that are not used any more (above) can go, if the owner agrees.
