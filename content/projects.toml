@@ -1,11 +1,11 @@
-type = "card"
+type = "project"
 title = "Projects"
 
 [[items]]
 title = "AgenticDrive"
 subtitle = "1st Place — nuReasoning Challenge 2026 (NeurIPS 2026 Workshop)"
 date = "Dec 2026"
-image = "/projects/nureasoning-2026-certificate.jpg"
+image = "/previews/certificate.jpg"
 image_alt = "Certificate of Achievement — Champion (First Place), nuReasoning Challenge 2026 (NeurIPS 2026), presented to MARS Lab"
 image_link = "/CHAMPION.pdf"
 image_caption = "Champion Certificate · nuReasoning Challenge 2026 (NeurIPS 2026)"
@@ -15,6 +15,10 @@ Our winning entry for the [nuReasoning Challenge 2026](https://huggingface.co/sp
 Our technical report, [*Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution*](https://github.com/Tsinghua-MARS-Lab/AgenticDrive/blob/main/docs/Agent-Guided_Ensemble_Planning_nuReasoning_2026.pdf), and [presentation demo](https://drive.google.com/file/d/1WV7RhQbHYBO7Nkla487a6PE6jrWBYTUP/view) are now available. The full **AgenticDrive** paper and open-source codebase are coming soon!
 """
 tags = ["Autonomous Driving", "Agent Drive", "Ensemble Planning"]
+
+[[items.links]]
+label = "Project"
+url = "https://agenticdrive.sites.deplark.com"
 
 [[items.links]]
 label = "Tech Report"

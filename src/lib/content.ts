@@ -2,68 +2,20 @@ import fs from 'fs';
 import path from 'path';
 import { parse } from 'smol-toml';
 
-const DEFAULT_CONTENT_DIR = 'content';
+/** Everything the site says stands in content/. A file that is missing or broken stops the build. */
+export const read = (file: string) => fs.readFileSync(path.join(process.cwd(), 'content', file), 'utf-8');
+export const toml = <T>(file: string) => parse(read(file)) as T;
 
-function normalizeLocale(locale: string): string {
-  return locale.trim().replace('_', '-').toLowerCase();
+export interface Link {
+  label: string;
+  url: string;
 }
 
-function getCandidateFilePaths(filename: string, locale?: string): string[] {
-  const candidates: string[] = [];
-
-  if (locale) {
-    candidates.push(path.join(process.cwd(), `${DEFAULT_CONTENT_DIR}_${normalizeLocale(locale)}`, filename));
-  }
-
-  candidates.push(path.join(process.cwd(), DEFAULT_CONTENT_DIR, filename));
-
-  return candidates;
+interface Config {
+  site: { title: string; description: string; favicon: string; last_updated: string };
+  author: { name: string; title: string; institution: string; avatar: string };
+  social: { email: string; location: string; google_scholar: string; orcid: string; github: string };
+  navigation: { title: string; target: string }[];
 }
 
-function readFirstAvailableFile(filename: string, locale?: string): string {
-  const candidates = getCandidateFilePaths(filename, locale);
-
-  for (const filePath of candidates) {
-    try {
-      return fs.readFileSync(filePath, 'utf-8');
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
-        console.error(`Error loading file ${filePath}:`, error);
-      }
-    }
-  }
-
-  if (locale) {
-    console.warn(`Missing localized file \"${filename}\" for locale \"${locale}\", and no fallback found in content/.`);
-  } else {
-    console.warn(`Missing file \"${filename}\" in content/.`);
-  }
-
-  return '';
-}
-
-export function getMarkdownContent(filename: string, locale?: string): string {
-  return readFirstAvailableFile(filename, locale);
-}
-
-export function getBibtexContent(filename: string, locale?: string): string {
-  return readFirstAvailableFile(filename, locale);
-}
-
-export function getTomlContent<T>(filename: string, locale?: string): T | null {
-  const content = readFirstAvailableFile(filename, locale);
-  if (!content) {
-    return null;
-  }
-
-  try {
-    return parse(content) as unknown as T;
-  } catch (error) {
-    console.error(`Error parsing TOML file ${filename}:`, error);
-    return null;
-  }
-}
-
-export function getPageConfig<T = unknown>(pageName: string, locale?: string): T | null {
-  return getTomlContent<T>(`${pageName}.toml`, locale);
-}
+export const config = toml<Config>('config.toml');

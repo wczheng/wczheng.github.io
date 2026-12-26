@@ -1,184 +1,69 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import Link from 'next/link';
+import Nav from '@/components/Nav';
+import { config, toml } from '@/lib/content';
 import './globals.css';
-import Navigation from '@/components/layout/Navigation';
-import Footer from '@/components/layout/Footer';
-import { ThemeProvider } from '@/components/ui/ThemeProvider';
-import { LocaleProvider } from '@/components/ui/LocaleProvider';
-import { getConfig } from '@/lib/config';
-import { getRuntimeI18nConfig } from '@/lib/i18n/config';
-import type { SiteConfig } from '@/lib/config';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const config = getConfig();
-  const runtimeI18n = getRuntimeI18nConfig(config.i18n);
-  const openGraphLocale = runtimeI18n.defaultLocale === 'zh' ? 'zh_CN' : 'en_US';
+const geist = localFont({ src: './fonts/geist.woff2', weight: '100 900', variable: '--geist' });
+const { site, author, social, navigation } = config;
 
-  return {
-    metadataBase: new URL('https://wczheng.github.io'),
-    title: {
-      default: config.site.title,
-      template: `%s | ${config.site.title}`,
-    },
-    description: config.site.description,
-    keywords: [config.author.name, 'PhD', 'Research', config.author.institution],
-    authors: [{ name: config.author.name }],
-    creator: config.author.name,
-    publisher: config.author.name,
-    icons: {
-      icon: config.site.favicon,
-    },
-    openGraph: {
-      type: 'website',
-      locale: openGraphLocale,
-      title: config.site.title,
-      description: config.site.description,
-      siteName: `${config.author.name}'s Academic Website`,
-    },
-  };
-}
+export const metadata: Metadata = {
+  metadataBase: new URL('https://wczheng.github.io'),
+  title: { default: site.title, template: `%s | ${site.title}` },
+  description: site.description,
+  keywords: [author.name, 'PhD', 'Research', author.institution],
+  authors: [{ name: author.name }],
+  creator: author.name,
+  publisher: author.name,
+  icons: { icon: site.favicon },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    title: site.title,
+    description: site.description,
+    siteName: `${author.name}'s Academic Website`,
+  },
+};
 
-function buildLocaleBootstrapScript(config: ReturnType<typeof getRuntimeI18nConfig>): string {
-  const serializedConfig = JSON.stringify(config).replace(/</g, '\\u003c');
-
-  return `
-    try {
-      const cfg = ${serializedConfig};
-      const storageKey = 'locale-storage';
-      const normalize = (value) => typeof value === 'string' ? value.trim().replace('_', '-').toLowerCase() : '';
-      const matchLocale = (candidate) => {
-        const normalized = normalize(candidate);
-        if (!normalized) return null;
-        if (cfg.locales.includes(normalized)) return normalized;
-        const language = normalized.split('-')[0];
-        if (cfg.locales.includes(language)) return language;
-        return null;
-      };
-
-      let resolved = null;
-
-      if (!cfg.enabled) {
-        resolved = cfg.defaultLocale;
-      } else if (cfg.persist) {
-        resolved = matchLocale(localStorage.getItem(storageKey));
-      }
-
-      if (!resolved) {
-        if (cfg.mode === 'fixed') {
-          resolved = cfg.fixedLocale;
-        } else {
-          resolved = matchLocale(navigator.language);
-        }
-      }
-
-      if (!resolved) {
-        resolved = cfg.defaultLocale;
-      }
-
-      const root = document.documentElement;
-      root.lang = resolved;
-      root.setAttribute('data-locale', resolved);
-
-      if (cfg.persist) {
-        localStorage.setItem(storageKey, resolved);
-      }
-    } catch (e) {
-      const root = document.documentElement;
-      root.lang = '${config.defaultLocale}';
-      root.setAttribute('data-locale', '${config.defaultLocale}');
-    }
-  `;
-}
-
-function buildLocalizedConfigMaps(
-  locales: string[]
-): {
-  navigationByLocale: Record<string, SiteConfig['navigation']>;
-  siteTitleByLocale: Record<string, string>;
-  lastUpdatedByLocale: Record<string, string | undefined>;
-} {
-  const navigationByLocale: Record<string, SiteConfig['navigation']> = {};
-  const siteTitleByLocale: Record<string, string> = {};
-  const lastUpdatedByLocale: Record<string, string | undefined> = {};
-
-  for (const locale of locales) {
-    const localizedConfig = getConfig(locale);
-    navigationByLocale[locale] = localizedConfig.navigation;
-    siteTitleByLocale[locale] = localizedConfig.site.title;
-    lastUpdatedByLocale[locale] = localizedConfig.site.last_updated;
-  }
-
-  return {
-    navigationByLocale,
-    siteTitleByLocale,
-    lastUpdatedByLocale,
-  };
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const config = getConfig();
-  const runtimeI18n = getRuntimeI18nConfig(config.i18n);
-  const targetLocales = runtimeI18n.enabled ? runtimeI18n.locales : [runtimeI18n.defaultLocale];
-
-  const {
-    navigationByLocale,
-    siteTitleByLocale,
-    lastUpdatedByLocale,
-  } = buildLocalizedConfigMaps(targetLocales);
-
+/** The profile stays in place on the left, the sections pass on the right. */
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { interests } = toml<{ interests: string[] }>('about.toml');
   return (
-    <html lang={runtimeI18n.defaultLocale} className="scroll-smooth" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const theme = localStorage.getItem('theme-storage');
-                const parsed = theme ? JSON.parse(theme) : null;
-                const setting = parsed?.state?.theme || 'system';
-                const prefersDark = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const effective = setting === 'dark' ? 'dark' : (setting === 'light' ? 'light' : (prefersDark ? 'dark' : 'light'));
-                var root = document.documentElement;
-                root.classList.add(effective);
-                root.setAttribute('data-theme', effective);
-              } catch (e) {
-                var root = document.documentElement;
-                root.classList.add('light');
-                root.setAttribute('data-theme', 'light');
-              }
-            `,
-          }}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: buildLocaleBootstrapScript(runtimeI18n),
-          }}
-        />
-      </head>
-      <body className="font-sans antialiased">
-        <ThemeProvider>
-          <LocaleProvider config={runtimeI18n}>
-            <Navigation
-              items={config.navigation}
-              siteTitle={config.site.title}
-              enableOnePageMode={config.features.enable_one_page_mode}
-              i18n={runtimeI18n}
-              itemsByLocale={navigationByLocale}
-              siteTitleByLocale={siteTitleByLocale}
-            />
-            <main className="min-h-screen pt-16 lg:pt-20">
-              {children}
-            </main>
-            <Footer
-              lastUpdated={config.site.last_updated}
-              lastUpdatedByLocale={lastUpdatedByLocale}
-              defaultLocale={runtimeI18n.defaultLocale}
-            />
-          </LocaleProvider>
-        </ThemeProvider>
+    <html lang="en" className={geist.variable}>
+      <body>
+        <header className="profile">
+          <img className="photo" src={author.avatar} width={640} height={640} alt={author.name} />
+          <div className="name">
+            <h1><Link href="/">{author.name}</Link></h1>
+            <p>{author.title}</p>
+            <p>{author.institution}</p>
+            <p>{social.location}</p>
+          </div>
+          <p className="links">
+            <a href={`mailto:${social.email}`}>Email</a>
+            <a href={social.google_scholar}>Scholar</a>
+            <a href={social.github}>GitHub</a>
+            <a href={social.orcid}>ORCID</a>
+          </p>
+          <div className="interests">
+            <h2>Research Interests</h2>
+            <ul>{interests.map(interest => <li key={interest}>{interest}</li>)}</ul>
+          </div>
+          <Nav items={navigation} />
+        </header>
+        <div className="content">
+          <main>{children}</main>
+          <footer>
+            <p>Last updated {site.last_updated}</p>
+            <p>Built with <a href="https://github.com/xyjoey/PRISM">PRISM</a></p>
+            <details>
+              <summary>Image credits</summary>
+              The pictures of DriveMA and FluidTest are from the Waymo Open Dataset. This publication was made using the Waymo Open Dataset, provided by Waymo LLC under the Waymo Dataset License Agreement
+              for Non-Commercial Use, available at <a href="https://waymo.com/open/terms">waymo.com/open/terms</a>, and your access and use of such work are governed by the terms and conditions therein.
+            </details>
+          </footer>
+        </div>
       </body>
     </html>
   );

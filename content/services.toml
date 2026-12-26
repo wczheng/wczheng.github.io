@@ -1,8 +1,6 @@
-type = "card"
+type = "list"
 title = "Academic Service"
-description = "Peer-review service for the research community."
 
 [[items]]
-title = "Conference Reviewer"
-subtitle = "CVPR · ICLR · CoRL · ICME"
-content = "Reviewed research submissions in computer vision, machine learning, robot learning, and multimedia."
+date = "Reviewer"
+content = "CVPR, ICLR, CoRL, ICME"

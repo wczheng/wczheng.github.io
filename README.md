@@ -1,141 +1,37 @@
-<div align="center">
-  <img src="./logo.png" alt="PRISM Logo" height="100"/>
-</div>
+# wczheng.github.io
 
-# PRISM
+The homepage of Weicheng Zheng, https://wczheng.github.io. A static Next.js site: the profile stays on the left, the sections pass on the right.
+White, one typeface, black and grey; the only color comes from the pictures.
 
-**English** · [中文](README_cn.md) · [Demo](https://prism-demo.pages.dev)  · [Changelog](CHANGELOG.md)
+## Change the content
 
-**If you like this project, please give it a star ⭐️**
+| What | Where |
+|---|---|
+| Name, title, links, photo, date of the last update, order of the sections | `content/config.toml` |
+| Research interests, the text about me, news, logos | `content/about.toml`, `bio.md`, `news.toml`, `affiliations.toml` |
+| Publications | `content/publications.bib` |
+| Projects | `content/projects.toml` |
+| Awards, service | `content/awards.toml`, `content/services.toml` |
 
-PRISM stands for **P**ortfolio & **R**esearch **I**nterface **S**ite **M**aker. It is a modern, configurable, and high-performance personal website template built with Next.js, Tailwind CSS, and TypeScript. It is designed for researchers, developers, and academics to showcase their work, publications, and portfolio with ease.
+- **A publication** is a BibTeX entry. In `author`, `*` marks the corresponding author and `#` equal contribution. `url`, `doi` and `code` become the links, `description` the text, `abstract` what opens behind "Abstract",
+  `display_order` the place in the list, and `preview` a picture in `public/previews/` ([how they were made](docs/pictures.md)).
+- **A project** is an `[[items]]` block; its first link is also the one behind the title.
+- **A section** is an entry under `[[navigation]]` and a file `content/<target>.toml` whose `type` is `about`, `publication`, `project` or `list`. It also gets a page of its own, `/<target>/`; add that to `src/app/sitemap.ts`.
 
-Feel free to customize your own version of PRISM with coding agents.
+## Change the design
 
-![PRISM Preview](screenshot.png)
+`src/app/globals.css` holds all styles, `src/app/layout.tsx` the profile and the footer, `src/components/sections.tsx` the sections.
 
-## ✨ Features
-
-*   **📄 Configuration-Driven**: Manage your entire site's content using simple `TOML`, `Markdown`, and `BibTeX` files in the `content/` directory. No code changes required for content updates!
-*   **📚 BibTeX Support**: Directly render your publications from a `.bib` file. Includes search, filtering (Year, Type), and automatic citation generation.
-*   **🎨 Modern Design**: Clean, responsive UI with a beautiful serif/sans-serif typography pairing, smooth animations (Framer Motion), and Dark Mode support.
-*   **⚡️ High Performance**: Built on Next.js 20 with Turbopack. Static export ensures blazing fast load times and easy deployment.
-*   **🔍 SEO Optimized**: Dynamic metadata generation for every page.
-*   **🧩 Dynamic Routing**: Easily add new pages by simply creating a config file.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-*   Node.js 22 or later
-    *   **Important**: Please download and install Node.js manually from [https://nodejs.org/en/download](https://nodejs.org/en/download).
-    *   Better not to use the pre-installed version on your system, as it may be outdated or incompatible.
-*   npm, pnpm, or yarn
-
-### Installation
-
-1.  **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/xyjoey/PRISM.git
-    cd PRISM
-    ```
-
-2.  **Install dependencies:**
-
-    ```bash
-    npm install
-    ```
-
-3.  **Run the development server:**
-
-    ```bash
-    npm run dev
-    ```
-
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## 🛠️ Configuration
-
-All content lives in the `content/` directory.
-
-### 1. Global Site Config (`content/config.toml`)
-Configure your site title, author details, social links, and navigation menu here.
-
-```toml
-[site]
-title = "Your Name"
-description = "Personal website of Your Name"
-url = "https://your-website.com"
-
-[author]
-name = "Your Name"
-title = "PhD Student / Researcher"
-# ...
-
-[features]
-enable_likes = true
-```
-
-### 2. Homepage (`content/about.toml`)
-Customize the "About" section, "News", and "Selected Publications" on the homepage.
-
-### 3. Publications (`content/publications.bib`)
-Export your publications from Google Scholar, Zotero, or Mendeley to `content/publications.bib`. PRISM automatically parses this file to generate your Publications page. Customize the display of publications by changing `selected`, `preview` and `description` keys in the bib file. 
-
-Publication titles support a subset of BibTeX inline formatting commands, including `\textit{}`, `\emph{}`, `\textbf{}`, `\textsc{}`, `\textsuperscript{}` and `\textsubscript{}`.
-
-### 4. Adding New Pages
-To add a new page (e.g., "Projects"), create a TOML file in `content/` (e.g., `content/projects.toml`) and add it to the `navigation` list in `content/config.toml`.
-
-Supported page types:
-*   `text`: Renders Markdown content (Great for CVs, Bio).
-*   `card`: Renders a list of cards (Great for Projects, Awards). Content of each card item supports Markdown.
-*   `publication`: Renders the full publications list with filters.
-
-### 5. I18N Support (`content_<locale>/`)
-PRISM now supports i18n, i.e., multi-language.
-
-*   Default language lives in `content/`.
-*   Additional languages live in `content_<locale>/` (for example: `content_zh/`, `content_en/`).
-*   Keep the same filenames across directories. Example:
-    *   `content/cv.md` (default)
-    *   `content_zh/cv.md`
-*   If a localized file is missing, PRISM automatically falls back to the default `content/` version.
-
-Configure language behavior in `content/config.toml`:
-
-## 📦 Deployment
-
-PRISM is optimized for static deployment.
+## Run
 
 ```bash
-npm run build
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site in out/
 ```
 
-This generates a static `out/` directory that can be hosted anywhere.
+A push to `main` builds and publishes the site (`.github/workflows/deploy.yml`).
 
-👉 **[Read the full Deployment Guide](docs/deployment.md)** for instructions on deploying to **GitHub Pages** and **Cloudflare Pages**.
+## Credits
 
-## 📂 Project Structure
-
-```
-PRISM/
-├── content/              # All user-editable content (TOML, BibTeX, MD)
-├── public/               # Static assets (images, papers)
-├── src/
-│   ├── app/              # Next.js App Router
-│   ├── components/       # React components
-│   ├── lib/              # Utility functions (parsers, config loaders)
-│   └── types/            # TypeScript definitions
-├── next.config.ts        # Next.js configuration
-└── tailwind.config.ts    # Tailwind CSS configuration
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Built from the [PRISM](https://github.com/xyjoey/PRISM) template (MIT, see `LICENSE`). Typeface: Geist, SIL Open Font License (`src/app/fonts/OFL.txt`).

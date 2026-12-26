@@ -1,10 +1,14 @@
-type = "card"
+type = "list"
 title = "Awards"
 
 [[items]]
-title = "Honors & Scholarships"
-content = """
-- **Shanghai Outstanding Graduate** — June 2026
-- **National Scholarship** — December 2024
-- **Shanghai Scholarship** — 2022 & 2023
-"""
+content = "Shanghai Outstanding Graduate"
+date = "Jun 2026"
+
+[[items]]
+content = "National Scholarship"
+date = "Dec 2024"
+
+[[items]]
+content = "Shanghai Scholarship"
+date = "2022, 2023"

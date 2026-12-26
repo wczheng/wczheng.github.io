@@ -1,9 +1,9 @@
-Last verified: 2026-12-19 03:15 +0800
-Current objective: Latest news now ends at 🏆 after the championship announcement; TOML parsing and text check passed. Favicon replacement deployed and verified.
+Last verified: 2026-12-27 01:40 +0800
+Current objective: the homepage in the simple look of the AgenticDrive project page. The owner accepted the design and approved publishing it on 2026-12-27.
 
 ## Active topics
 
-- None.
+- [Project-page style](work_progress/project-page-style.md) — pushed to `main` on 2026-12-27; next: check the live pages.
 
 ## Closed topics
 
@@ -12,7 +12,9 @@ Current objective: Latest news now ends at 🏆 after the championship announcem
 ## Constraints
 
 - Preserve unrelated untracked personal image assets; stage only this task's files.
+- The image credits in the footer stay as long as the pictures do.
+- A push to `main` publishes the site: only when the owner says so.
 
 ## Next actions
 
-- None.
+- Check the deployment and the live pages, close the topic.

@@ -2,64 +2,37 @@
 title = "Weicheng Zheng"
 description = "Personal academic website of Weicheng Zheng, an IIIS PhD student at Tsinghua University working on autonomous driving, embodied intelligence, and multimodal large language models."
 favicon = "/favicon.svg"
-last_updated = "December 11, 2026"
+last_updated = "December 27, 2026"
 
 [author]
 name = "Weicheng Zheng"
 title = "IIIS PhD Student"
 institution = "Tsinghua University"
-avatar = "/mini_marathon_profile_pic.jpg"
+avatar = "/photo.jpg"
 
 [social]
 email = "wczheng2003@gmail.com"
 location = "Beijing, China"
-location_details = ["Beijing, China"]
 orcid = "https://orcid.org/0009-0004-1570-1544"
 github = "https://github.com/wczheng"
 google_scholar = "https://scholar.google.com/citations?hl=zh-CN&user=KO2wnUUAAAAJ"
 
-[features]
-enable_likes = true
-enable_one_page_mode = true
-
-[i18n]
-enabled = false
-locales = ["en"]
-default_locale = "en"
-mode = "fixed"
-fixed_locale = "en"
-persist = false
-switcher = false
-
-[i18n.labels]
-en = "English"
-
 [[navigation]]
 title = "About"
-type = "page"
 target = "about"
-href = "/"
 
 [[navigation]]
 title = "Publications"
-type = "page"
 target = "publications"
-href = "/publications"
 
 [[navigation]]
 title = "Projects"
-type = "page"
 target = "projects"
-href = "/projects"
 
 [[navigation]]
 title = "Awards"
-type = "page"
 target = "awards"
-href = "/awards"
 
 [[navigation]]
 title = "Service"
-type = "page"
 target = "services"
-href = "/services"
