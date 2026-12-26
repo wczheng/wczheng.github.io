@@ -12,12 +12,12 @@ Status: closed on 2026-12-27. Accepted by the owner and online.
 
 ## Current state
 
-- Texts are the ones of the old site. Changed: "DOI" is called "Paper"; awards are three dated lines without the title "Honors & Scholarships"; service is one line, "Reviewer: CVPR, ICLR, CoRL, ICME"; AgenticDrive has a link to its project page.
+- Texts are the ones of the old site. Changed: "DOI" is called "Paper"; awards are three dated lines without the title "Honors & Scholarships"; service is one line, "Reviewer: CVPR, ICLR, CoRL, ICME"; AgenticDrive has a link to its project page, and its technical report is linked on arXiv.
 - The pictures of the papers are small stills of real scenes in place of the cropped method figures ([sources](../docs/pictures.md)); the photo is the same one, cropped closer.
 - The list of sections under the profile marks the one that is being read. "Abstract" and "BibTeX" open in place.
 - Phones: photo and name side by side at the top, then the sections; no list of sections, no research interests (the text says them). The profile always fits into the window: below 860 px of height it gets less space, below 780 px it leaves out the research interests, below 670 px the photo is smaller.
 - Gone with the template's interface: dark mode, like button, language switch (was off), search on the publications page, Tailwind and the icon and animation packages.
-- Not used any more, left in place: `content_zh/`, `content/cv.*`, `content/teaching.toml`, `docs/deployment*.md`, `README_cn.md`, `CHANGELOG.md`, `screenshot.png`, `logo.png`, `public/papers/`, `public/bio.jpg`, `public/profile_picture.jpg`.
+- The files of the template that were not used any more were removed on 2026-12-27 (sample contents in `content_zh/`, `content/cv.*` and `content/teaching.toml`, its documents and pictures), and so were the old method figures in `public/papers/`. `public/profile_picture.jpg`, a former photo of the owner, is not used and stays.
 
 ## Verification
 
@@ -25,7 +25,3 @@ Status: closed on 2026-12-27. Accepted by the owner and online.
 - Chromium at 360, 390, 900, 1366 × 650, 1440 and 1920 px: no sideways scroll, no console errors, nothing loaded from other sites; the marker follows the reader through all five sections, clicks land on their headings, abstract, citation and its copy button work, all five pages answer.
 - Live: commit `a23ee89`, [GitHub Actions run 51981841327](https://github.com/wczheng/wczheng.github.io/actions/runs/51981841327) succeeded. All five pages have the texts and links of the local build, all 22 other files are the same byte for byte, and the browser checks above pass at 390 and 1440 px.
 - Not checked: Safari, a real phone.
-
-## Left open
-
-- The files that are not used any more (above) can go, if the owner agrees.

@@ -12,7 +12,7 @@ image_caption = "Champion Certificate · nuReasoning Challenge 2026 (NeurIPS 202
 content = """
 Our winning entry for the [nuReasoning Challenge 2026](https://huggingface.co/spaces/nureasoning/nureasoning-challenge-2026) (NeurIPS 2026 Workshop on World Models in Physical AI), ranking **1st overall (0.8312)**, 1st in Planning (0.8292), and 1st in Scene Reasoning (0.8373).
 
-Our technical report, [*Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution*](https://github.com/Tsinghua-MARS-Lab/AgenticDrive/blob/main/docs/Agent-Guided_Ensemble_Planning_nuReasoning_2026.pdf), and [presentation demo](https://drive.google.com/file/d/1WV7RhQbHYBO7Nkla487a6PE6jrWBYTUP/view) are now available. The full **AgenticDrive** paper and open-source codebase are coming soon!
+Our technical report, [*Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution*](https://arxiv.org/abs/2612.24279), and [presentation demo](https://drive.google.com/file/d/1WV7RhQbHYBO7Nkla487a6PE6jrWBYTUP/view) are now available. The full **AgenticDrive** paper and open-source codebase are coming soon!
 """
 tags = ["Autonomous Driving", "Agent Drive", "Ensemble Planning"]
 
@@ -22,7 +22,7 @@ url = "https://agenticdrive.sites.deplark.com"
 
 [[items.links]]
 label = "Tech Report"
-url = "https://github.com/Tsinghua-MARS-Lab/AgenticDrive/blob/main/docs/Agent-Guided_Ensemble_Planning_nuReasoning_2026.pdf"
+url = "https://arxiv.org/abs/2612.24279"
 
 [[items.links]]
 label = "Demo Video"
